@@ -1,0 +1,581 @@
+TARDE_CONGESTIONADA|max=30.907120@10.472136|pico=11.000000@6.000000|sat=7.917506-12.000000|min=4|estado=SATURACION|espera=5.151187|q0=4.000000,-4.000000|q1=1.416667,-1.250000|q2=1.333333,1.000000|q3=3.250000,2.750000|q4=6.666667,4.000000|q5=11.083333,4.750000|q6=16.000000,5.000000|q7=20.916667,4.750000|q8=25.333333,4.000000|q9=28.750000,2.750000|q10=30.666667,1.000000|q11=30.583333,-1.250000|q12=28.000000,-4.000000
+TARDE_CONGESTIONADA#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (11 − 2) / 6² = 0,25\nλ(t) = 11 − 0,25·(t − 6)²
+TARDE_CONGESTIONADA#Derivadas#Pico de llegadas#λ'(t) = −2·0,25·(t − 6) = 0  ⇒  t = 6 h  →  6:00 p. m., con 11 pacientes por hora.
+TARDE_CONGESTIONADA#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 11·t − (0,25/3)·[(t − 6)³ + 6³]
+TARDE_CONGESTIONADA#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 4 + A(t) − 3·2·t = 4 + A(t) − 6·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+TARDE_CONGESTIONADA#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 6\nQ'(t) = 0  ⇒  (t − 6)² = (11 − 6) / 0,25  ⇒  t = 6 ± 4,47\nt = 1,53 h  →  1:32 p. m.\nt = 10,47 h  →  10:28 p. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+TARDE_CONGESTIONADA#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(10,47) = 30,91 personas a las 10:28 p. m.\nOcurre 4 h 28 min después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+TARDE_CONGESTIONADA#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 7:55 p. m. a 12:00 a. m. (4 h 5 min).
+TARDE_CONGESTIONADA#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 4  →  máximo de 13,86 personas.\nn = 3  →  máximo de 30,91 personas (no alcanza).
+DIA_TRANQUILO|max=3.000000@0.000000|pico=6.000000@6.000000|min=2|estado=SUFICIENTE|espera=0.500000|q0=3.000000,-4.000000|q1=0.000000,0.000000|q2=0.000000,0.000000|q3=0.000000,0.000000|q4=0.000000,0.000000|q5=0.000000,0.000000|q6=0.000000,0.000000|q7=0.000000,0.000000|q8=0.000000,0.000000|q9=0.000000,0.000000|q10=0.000000,0.000000|q11=0.000000,0.000000|q12=0.000000,0.000000
+DIA_TRANQUILO#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (6 − 2) / 6² = 0,11\nλ(t) = 6 − 0,11·(t − 6)²
+DIA_TRANQUILO#Derivadas#Pico de llegadas#λ'(t) = −2·0,11·(t − 6) = 0  ⇒  t = 6 h  →  6:00 p. m., con 6 pacientes por hora.
+DIA_TRANQUILO#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 6·t − (0,11/3)·[(t − 6)³ + 6³]
+DIA_TRANQUILO#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 3 + A(t) − 3·2·t = 3 + A(t) − 6·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+DIA_TRANQUILO#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 6\nLas llegadas nunca superan las 6 atenciones por hora, así que Q'(t) ≤ 0: la sala nunca crece.
+DIA_TRANQUILO#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(0) = 3 personas a las 12:00 p. m.
+DIA_TRANQUILO#Inecuaciones#¿Cuándo se desborda la sala?#Q(t) ≤ 25 en todo el turno: la inecuación Q(t) > C no tiene solución.
+DIA_TRANQUILO#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 2  →  máximo de 12,66 personas.\nn = 1  →  máximo de 35 personas (no alcanza).
+TEMPORADA_DENGUE|max=56.530612@12.000000|pico=14.000000@7.000000|sat=5.585437-12.000000|min=6|estado=SATURACION|espera=7.066327|q0=10.000000,-2.000000|q1=9.088435,0.122449|q2=10.136054,1.918367|q3=12.816327,3.387755|q4=16.802721,4.530612|q5=21.768707,5.346939|q6=27.387755,5.836735|q7=33.333333,6.000000|q8=39.278912,5.836735|q9=44.897959,5.346939|q10=49.863946,4.530612|q11=53.850340,3.387755|q12=56.530612,1.918367
+TEMPORADA_DENGUE#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (14 − 6) / 7² = 0,16\nλ(t) = 14 − 0,16·(t − 7)²
+TEMPORADA_DENGUE#Derivadas#Pico de llegadas#λ'(t) = −2·0,16·(t − 7) = 0  ⇒  t = 7 h  →  7:00 p. m., con 14 pacientes por hora.
+TEMPORADA_DENGUE#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 14·t − (0,16/3)·[(t − 7)³ + 7³]
+TEMPORADA_DENGUE#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 10 + A(t) − 4·2·t = 10 + A(t) − 8·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+TEMPORADA_DENGUE#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 8\nQ'(t) = 0  ⇒  (t − 7)² = (14 − 8) / 0,16  ⇒  t = 7 ± 6,06\nt = 0,94 h  →  12:56 p. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+TEMPORADA_DENGUE#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(12) = 56,53 personas a las 12:00 a. m.\nOcurre 5 h después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+TEMPORADA_DENGUE#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 5:35 p. m. a 12:00 a. m. (6 h 25 min).
+TEMPORADA_DENGUE#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 6  →  máximo de 10 personas.\nn = 5  →  máximo de 32,53 personas (no alcanza).
+MODELO_LINEAL|max=26.000000@4.000000|pico=6.000000@0.000000|sat=3.500000-4.000000|min=3|estado=SATURACION|espera=6.500000|q0=18.000000,2.000000|q1=18.666667,2.000000|q2=19.333333,2.000000|q3=20.000000,2.000000|q4=20.666667,2.000000|q5=21.333333,2.000000|q6=22.000000,2.000000|q7=22.666667,2.000000|q8=23.333333,2.000000|q9=24.000000,2.000000|q10=24.666667,2.000000|q11=25.333333,2.000000|q12=26.000000,2.000000
+MODELO_LINEAL#Funciones#Llegadas constantes#λ(t) = 6 pacientes por hora durante todo el turno.\nA(t) = 6·t   (su derivada es A'(t) = λ(t)).
+MODELO_LINEAL#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 18 + A(t) − 2·2·t = 18 + A(t) − 4·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+MODELO_LINEAL#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 4\nQ'(t) = 2 > 0 siempre: la sala se llena a ritmo constante.
+MODELO_LINEAL#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(4) = 26 personas a las 6:00 p. m.
+MODELO_LINEAL#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 5:30 p. m. a 6:00 p. m. (30 min).
+MODELO_LINEAL#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 3  →  máximo de 18 personas.\nn = 2  →  máximo de 26 personas (no alcanza).
+RONDA0|max=17.777778@8.333333|pico=10.000000@5.000000|min=3|estado=SUFICIENTE|espera=2.962963|q0=3.000000,-5.000000|q1=0.013889,-2.250000|q2=0.000000,0.000000|q3=0.763889,1.750000|q4=2.777778,3.000000|q5=5.625000,3.750000|q6=8.888889,4.000000|q7=12.152778,3.750000|q8=15.000000,3.000000|q9=17.013889,1.750000|q10=17.777778,-0.000000|q11=16.875000,-2.250000|q12=13.888889,-5.000000
+RONDA0#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (10 − 1) / 5² = 0,36\nλ(t) = 10 − 0,36·(t − 5)²
+RONDA0#Derivadas#Pico de llegadas#λ'(t) = −2·0,36·(t − 5) = 0  ⇒  t = 5 h  →  11:00 a. m., con 10 pacientes por hora.
+RONDA0#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 10·t − (0,36/3)·[(t − 5)³ + 5³]
+RONDA0#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 3 + A(t) − 3·2·t = 3 + A(t) − 6·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+RONDA0#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 6\nQ'(t) = 0  ⇒  (t − 5)² = (10 − 6) / 0,36  ⇒  t = 5 ± 3,33\nt = 1,67 h  →  7:40 a. m.\nt = 8,33 h  →  2:20 p. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+RONDA0#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(8,33) = 17,78 personas a las 2:20 p. m.\nOcurre 3 h 20 min después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+RONDA0#Inecuaciones#¿Cuándo se desborda la sala?#Q(t) ≤ 20 en todo el turno: la inecuación Q(t) > C no tiene solución.
+RONDA0#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 20 en todo el turno.\nn = 3  →  máximo de 17,78 personas.\nn = 2  →  máximo de 34,33 personas (no alcanza).
+RONDA1|max=30.907120@10.472136|pico=11.000000@6.000000|sat=7.917506-12.000000|min=4|estado=SATURACION|espera=5.151187|q0=4.000000,-4.000000|q1=1.416667,-1.250000|q2=1.333333,1.000000|q3=3.250000,2.750000|q4=6.666667,4.000000|q5=11.083333,4.750000|q6=16.000000,5.000000|q7=20.916667,4.750000|q8=25.333333,4.000000|q9=28.750000,2.750000|q10=30.666667,1.000000|q11=30.583333,-1.250000|q12=28.000000,-4.000000
+RONDA1#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (11 − 2) / 6² = 0,25\nλ(t) = 11 − 0,25·(t − 6)²
+RONDA1#Derivadas#Pico de llegadas#λ'(t) = −2·0,25·(t − 6) = 0  ⇒  t = 6 h  →  6:00 p. m., con 11 pacientes por hora.
+RONDA1#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 11·t − (0,25/3)·[(t − 6)³ + 6³]
+RONDA1#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 4 + A(t) − 3·2·t = 4 + A(t) − 6·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+RONDA1#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 6\nQ'(t) = 0  ⇒  (t − 6)² = (11 − 6) / 0,25  ⇒  t = 6 ± 4,47\nt = 1,53 h  →  1:32 p. m.\nt = 10,47 h  →  10:28 p. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+RONDA1#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(10,47) = 30,91 personas a las 10:28 p. m.\nOcurre 4 h 28 min después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+RONDA1#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 7:55 p. m. a 12:00 a. m. (4 h 5 min).
+RONDA1#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 4  →  máximo de 13,86 personas.\nn = 3  →  máximo de 30,91 personas (no alcanza).
+RONDA2|max=32.142136@8.535534|pico=16.000000@5.000000|sat=7.342988-9.606292|min=6|estado=SATURACION|espera=3.214214|q0=8.000000,-6.000000|q1=4.574074,-2.333333|q2=3.925926,0.666667|q3=5.500000,3.000000|q4=8.740741,4.666667|q5=13.092593,5.666667|q6=18.000000,6.000000|q7=22.907407,5.666667|q8=27.259259,4.666667|q9=30.500000,3.000000|q10=32.074074,0.666667|q11=31.425926,-2.333333|q12=28.000000,-6.000000
+RONDA2#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (16 − 4) / 5² = 0,48\nλ(t) = 16 − 0,48·(t − 5)²
+RONDA2#Derivadas#Pico de llegadas#λ'(t) = −2·0,48·(t − 5) = 0  ⇒  t = 5 h  →  1:00 p. m., con 16 pacientes por hora.
+RONDA2#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 16·t − (0,48/3)·[(t − 5)³ + 5³]
+RONDA2#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 8 + A(t) − 5·2·t = 8 + A(t) − 10·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+RONDA2#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 10\nQ'(t) = 0  ⇒  (t − 5)² = (16 − 10) / 0,48  ⇒  t = 5 ± 3,54\nt = 1,46 h  →  9:28 a. m.\nt = 8,54 h  →  4:32 p. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+RONDA2#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(8,54) = 32,14 personas a las 4:32 p. m.\nOcurre 3 h 32 min después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+RONDA2#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 30. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 3:21 p. m. a 5:36 p. m. (2 h 16 min).
+RONDA2#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 30 en todo el turno.\nn = 6  →  máximo de 15,70 personas.\nn = 5  →  máximo de 32,14 personas (no alcanza).
+X0_8_1|max=44.439365@11.554921|pico=8.000000@6.000000|sat=6.464469-12.000000|min=2|estado=SATURACION|espera=22.219682|q0=0.000000,0.000000|q1=0.321534,1.138889|q2=2.367831,2.888889|q3=5.969682,4.250000|q4=10.738201,5.222222|q5=16.284497,5.805556|q6=22.219682,6.000000|q7=28.154868,5.805556|q8=33.701164,5.222222|q9=38.469682,4.250000|q10=42.071534,2.888889|q11=44.117831,1.138889|q12=44.219682,-1.000000
+X0_8_1#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (8 − 1) / 6² = 0,19\nλ(t) = 8 − 0,19·(t − 6)²
+X0_8_1#Derivadas#Pico de llegadas#λ'(t) = −2·0,19·(t − 6) = 0  ⇒  t = 6 h  →  1:00 p. m., con 8 pacientes por hora.
+X0_8_1#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 8·t − (0,19/3)·[(t − 6)³ + 6³]
+X0_8_1#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 0 + A(t) − 1·2·t = 0 + A(t) − 2·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X0_8_1#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 2\nQ'(t) = 0  ⇒  (t − 6)² = (8 − 2) / 0,19  ⇒  t = 6 ± 5,55\nt = 0,45 h  →  7:27 a. m.\nt = 11,55 h  →  6:33 p. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+X0_8_1#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(11,55) = 44,44 personas a las 6:33 p. m.\nOcurre 5 h 33 min después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+X0_8_1#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 1:28 p. m. a 7:00 p. m. (5 h 32 min).
+X0_8_1#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 2  →  máximo de 24,19 personas.\nn = 1  →  máximo de 44,44 personas (no alcanza).
+X0_8_3|max=8.552360@9.207135|pico=8.000000@6.000000|min=2|estado=SUFICIENTE|espera=1.425393|q0=0.000000,0.000000|q1=0.000000,0.000000|q2=0.000000,0.000000|q3=0.026180,0.250000|q4=0.794698,1.222222|q5=2.340995,1.805556|q6=4.276180,2.000000|q7=6.211365,1.805556|q8=7.757661,1.222222|q9=8.526180,0.250000|q10=8.128032,-1.111111|q11=6.174328,-2.861111|q12=2.276180,-5.000000
+X0_8_3#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (8 − 1) / 6² = 0,19\nλ(t) = 8 − 0,19·(t − 6)²
+X0_8_3#Derivadas#Pico de llegadas#λ'(t) = −2·0,19·(t − 6) = 0  ⇒  t = 6 h  →  1:00 p. m., con 8 pacientes por hora.
+X0_8_3#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 8·t − (0,19/3)·[(t − 6)³ + 6³]
+X0_8_3#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 0 + A(t) − 3·2·t = 0 + A(t) − 6·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X0_8_3#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 6\nQ'(t) = 0  ⇒  (t − 6)² = (8 − 6) / 0,19  ⇒  t = 6 ± 3,21\nt = 2,79 h  →  9:48 a. m.\nt = 9,21 h  →  4:12 p. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+X0_8_3#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(9,21) = 8,55 personas a las 4:12 p. m.\nOcurre 3 h 12 min después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+X0_8_3#Inecuaciones#¿Cuándo se desborda la sala?#Q(t) ≤ 25 en todo el turno: la inecuación Q(t) > C no tiene solución.
+X0_8_3#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 2  →  máximo de 24,19 personas.\nn = 1  →  máximo de 44,44 personas (no alcanza).
+X0_8_5|max=0.000000@0.000000|pico=8.000000@6.000000|min=2|estado=SUFICIENTE|espera=0.000000|q0=0.000000,0.000000|q1=0.000000,0.000000|q2=0.000000,0.000000|q3=0.000000,0.000000|q4=0.000000,0.000000|q5=0.000000,0.000000|q6=0.000000,0.000000|q7=0.000000,0.000000|q8=0.000000,0.000000|q9=0.000000,0.000000|q10=0.000000,0.000000|q11=0.000000,0.000000|q12=0.000000,0.000000
+X0_8_5#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (8 − 1) / 6² = 0,19\nλ(t) = 8 − 0,19·(t − 6)²
+X0_8_5#Derivadas#Pico de llegadas#λ'(t) = −2·0,19·(t − 6) = 0  ⇒  t = 6 h  →  1:00 p. m., con 8 pacientes por hora.
+X0_8_5#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 8·t − (0,19/3)·[(t − 6)³ + 6³]
+X0_8_5#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 0 + A(t) − 5·2·t = 0 + A(t) − 10·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X0_8_5#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 10\nLas llegadas nunca superan las 10 atenciones por hora, así que Q'(t) ≤ 0: la sala nunca crece.
+X0_8_5#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(0) = 0 personas a las 7:00 a. m.
+X0_8_5#Inecuaciones#¿Cuándo se desborda la sala?#Q(t) ≤ 25 en todo el turno: la inecuación Q(t) > C no tiene solución.
+X0_8_5#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 2  →  máximo de 24,19 personas.\nn = 1  →  máximo de 44,44 personas (no alcanza).
+X0_8_7|max=0.000000@0.000000|pico=8.000000@6.000000|min=2|estado=SUFICIENTE|espera=0.000000|q0=0.000000,0.000000|q1=0.000000,0.000000|q2=0.000000,0.000000|q3=0.000000,0.000000|q4=0.000000,0.000000|q5=0.000000,0.000000|q6=0.000000,0.000000|q7=0.000000,0.000000|q8=0.000000,0.000000|q9=0.000000,0.000000|q10=0.000000,0.000000|q11=0.000000,0.000000|q12=0.000000,0.000000
+X0_8_7#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (8 − 1) / 6² = 0,19\nλ(t) = 8 − 0,19·(t − 6)²
+X0_8_7#Derivadas#Pico de llegadas#λ'(t) = −2·0,19·(t − 6) = 0  ⇒  t = 6 h  →  1:00 p. m., con 8 pacientes por hora.
+X0_8_7#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 8·t − (0,19/3)·[(t − 6)³ + 6³]
+X0_8_7#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 0 + A(t) − 7·2·t = 0 + A(t) − 14·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X0_8_7#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 14\nLas llegadas nunca superan las 14 atenciones por hora, así que Q'(t) ≤ 0: la sala nunca crece.
+X0_8_7#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(0) = 0 personas a las 7:00 a. m.
+X0_8_7#Inecuaciones#¿Cuándo se desborda la sala?#Q(t) ≤ 25 en todo el turno: la inecuación Q(t) > C no tiene solución.
+X0_8_7#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 2  →  máximo de 24,19 personas.\nn = 1  →  máximo de 44,44 personas (no alcanza).
+X0_8_9|max=0.000000@0.000000|pico=8.000000@6.000000|min=2|estado=SUFICIENTE|espera=0.000000|q0=0.000000,0.000000|q1=0.000000,0.000000|q2=0.000000,0.000000|q3=0.000000,0.000000|q4=0.000000,0.000000|q5=0.000000,0.000000|q6=0.000000,0.000000|q7=0.000000,0.000000|q8=0.000000,0.000000|q9=0.000000,0.000000|q10=0.000000,0.000000|q11=0.000000,0.000000|q12=0.000000,0.000000
+X0_8_9#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (8 − 1) / 6² = 0,19\nλ(t) = 8 − 0,19·(t − 6)²
+X0_8_9#Derivadas#Pico de llegadas#λ'(t) = −2·0,19·(t − 6) = 0  ⇒  t = 6 h  →  1:00 p. m., con 8 pacientes por hora.
+X0_8_9#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 8·t − (0,19/3)·[(t − 6)³ + 6³]
+X0_8_9#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 0 + A(t) − 9·2·t = 0 + A(t) − 18·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X0_8_9#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 18\nLas llegadas nunca superan las 18 atenciones por hora, así que Q'(t) ≤ 0: la sala nunca crece.
+X0_8_9#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(0) = 0 personas a las 7:00 a. m.
+X0_8_9#Inecuaciones#¿Cuándo se desborda la sala?#Q(t) ≤ 25 en todo el turno: la inecuación Q(t) > C no tiene solución.
+X0_8_9#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 2  →  máximo de 24,19 personas.\nn = 1  →  máximo de 44,44 personas (no alcanza).
+X30_20_1|max=192.000000@12.000000|pico=20.000000@8.000000|sat=0.000000-12.000000|min=-1|estado=SATURADA_DESDE_INICIO|espera=96.000000|q0=30.000000,0.000000|q1=32.156250,4.218750|q2=38.250000,7.875000|q3=47.718750,10.968750|q4=60.000000,13.500000|q5=74.531250,15.468750|q6=90.750000,16.875000|q7=108.093750,17.718750|q8=126.000000,18.000000|q9=143.906250,17.718750|q10=161.250000,16.875000|q11=177.468750,15.468750|q12=192.000000,13.500000
+X30_20_1#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (20 − 2) / 8² = 0,28\nλ(t) = 20 − 0,28·(t − 8)²
+X30_20_1#Derivadas#Pico de llegadas#λ'(t) = −2·0,28·(t − 8) = 0  ⇒  t = 8 h  →  3:00 p. m., con 20 pacientes por hora.
+X30_20_1#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 20·t − (0,28/3)·[(t − 8)³ + 8³]
+X30_20_1#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 30 + A(t) − 1·2·t = 30 + A(t) − 2·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X30_20_1#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 2\nQ'(t) = 0  ⇒  (t − 8)² = (20 − 2) / 0,28  ⇒  t = 8 ± 8\nNinguna de esas soluciones cae dentro del turno.
+X30_20_1#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(12) = 192 personas a las 7:00 p. m.\nOcurre 4 h después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+X30_20_1#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 7:00 a. m. a 7:00 p. m. (12 h).
+X30_20_1#Optimización#Médicos mínimos#La sala empieza con 30 personas y solo caben 25: ningún número de médicos cumple Q(0) ≤ C.
+X30_20_3|max=144.000000@12.000000|pico=20.000000@8.000000|sat=0.000000-12.000000|min=-1|estado=SATURADA_DESDE_INICIO|espera=24.000000|q0=30.000000,-4.000000|q1=28.156250,0.218750|q2=30.250000,3.875000|q3=35.718750,6.968750|q4=44.000000,9.500000|q5=54.531250,11.468750|q6=66.750000,12.875000|q7=80.093750,13.718750|q8=94.000000,14.000000|q9=107.906250,13.718750|q10=121.250000,12.875000|q11=133.468750,11.468750|q12=144.000000,9.500000
+X30_20_3#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (20 − 2) / 8² = 0,28\nλ(t) = 20 − 0,28·(t − 8)²
+X30_20_3#Derivadas#Pico de llegadas#λ'(t) = −2·0,28·(t − 8) = 0  ⇒  t = 8 h  →  3:00 p. m., con 20 pacientes por hora.
+X30_20_3#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 20·t − (0,28/3)·[(t − 8)³ + 8³]
+X30_20_3#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 30 + A(t) − 3·2·t = 30 + A(t) − 6·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X30_20_3#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 6\nQ'(t) = 0  ⇒  (t − 8)² = (20 − 6) / 0,28  ⇒  t = 8 ± 7,06\nt = 0,94 h  →  7:57 a. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+X30_20_3#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(12) = 144 personas a las 7:00 p. m.\nOcurre 4 h después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+X30_20_3#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 7:00 a. m. a 7:00 p. m. (12 h).
+X30_20_3#Optimización#Médicos mínimos#La sala empieza con 30 personas y solo caben 25: ningún número de médicos cumple Q(0) ≤ C.
+X30_20_5|max=96.000000@12.000000|pico=20.000000@8.000000|sat=0.000000-0.798255|sat=3.368752-12.000000|min=-1|estado=SATURADA_DESDE_INICIO|espera=9.600000|q0=30.000000,-8.000000|q1=24.156250,-3.781250|q2=22.250000,-0.125000|q3=23.718750,2.968750|q4=28.000000,5.500000|q5=34.531250,7.468750|q6=42.750000,8.875000|q7=52.093750,9.718750|q8=62.000000,10.000000|q9=71.906250,9.718750|q10=81.250000,8.875000|q11=89.468750,7.468750|q12=96.000000,5.500000
+X30_20_5#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (20 − 2) / 8² = 0,28\nλ(t) = 20 − 0,28·(t − 8)²
+X30_20_5#Derivadas#Pico de llegadas#λ'(t) = −2·0,28·(t − 8) = 0  ⇒  t = 8 h  →  3:00 p. m., con 20 pacientes por hora.
+X30_20_5#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 20·t − (0,28/3)·[(t − 8)³ + 8³]
+X30_20_5#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 30 + A(t) − 5·2·t = 30 + A(t) − 10·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X30_20_5#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 10\nQ'(t) = 0  ⇒  (t − 8)² = (20 − 10) / 0,28  ⇒  t = 8 ± 5,96\nt = 2,04 h  →  9:02 a. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+X30_20_5#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(12) = 96 personas a las 7:00 p. m.\nOcurre 4 h después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+X30_20_5#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 7:00 a. m. a 7:48 a. m. (48 min).\nSala desbordada de 10:22 a. m. a 7:00 p. m. (8 h 38 min).
+X30_20_5#Optimización#Médicos mínimos#La sala empieza con 30 personas y solo caben 25: ningún número de médicos cumple Q(0) ≤ C.
+X30_20_7|max=48.000000@12.000000|pico=20.000000@8.000000|sat=0.000000-0.454698|sat=7.157317-12.000000|min=-1|estado=SATURADA_DESDE_INICIO|espera=3.428571|q0=30.000000,-12.000000|q1=20.156250,-7.781250|q2=14.250000,-4.125000|q3=11.718750,-1.031250|q4=12.000000,1.500000|q5=14.531250,3.468750|q6=18.750000,4.875000|q7=24.093750,5.718750|q8=30.000000,6.000000|q9=35.906250,5.718750|q10=41.250000,4.875000|q11=45.468750,3.468750|q12=48.000000,1.500000
+X30_20_7#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (20 − 2) / 8² = 0,28\nλ(t) = 20 − 0,28·(t − 8)²
+X30_20_7#Derivadas#Pico de llegadas#λ'(t) = −2·0,28·(t − 8) = 0  ⇒  t = 8 h  →  3:00 p. m., con 20 pacientes por hora.
+X30_20_7#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 20·t − (0,28/3)·[(t − 8)³ + 8³]
+X30_20_7#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 30 + A(t) − 7·2·t = 30 + A(t) − 14·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X30_20_7#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 14\nQ'(t) = 0  ⇒  (t − 8)² = (20 − 14) / 0,28  ⇒  t = 8 ± 4,62\nt = 3,38 h  →  10:23 a. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+X30_20_7#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(12) = 48 personas a las 7:00 p. m.\nOcurre 4 h después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+X30_20_7#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 7:00 a. m. a 7:27 a. m. (27 min).\nSala desbordada de 2:09 p. m. a 7:00 p. m. (4 h 51 min).
+X30_20_7#Optimización#Médicos mínimos#La sala empieza con 30 personas y solo caben 25: ningún número de médicos cumple Q(0) ≤ C.
+X30_20_9|max=30.000000@0.000000|pico=20.000000@8.000000|sat=0.000000-0.327365|min=-1|estado=SATURADA_DESDE_INICIO|espera=1.666667|q0=30.000000,-16.000000|q1=16.156250,-11.781250|q2=6.250000,-8.125000|q3=0.000000,0.000000|q4=0.000000,0.000000|q5=0.000000,0.000000|q6=0.305556,0.875000|q7=1.649306,1.718750|q8=3.555556,2.000000|q9=5.461806,1.718750|q10=6.805556,0.875000|q11=7.024306,-0.531250|q12=5.555556,-2.500000
+X30_20_9#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (20 − 2) / 8² = 0,28\nλ(t) = 20 − 0,28·(t − 8)²
+X30_20_9#Derivadas#Pico de llegadas#λ'(t) = −2·0,28·(t − 8) = 0  ⇒  t = 8 h  →  3:00 p. m., con 20 pacientes por hora.
+X30_20_9#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 20·t − (0,28/3)·[(t − 8)³ + 8³]
+X30_20_9#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 30 + A(t) − 9·2·t = 30 + A(t) − 18·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X30_20_9#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 18\nQ'(t) = 0  ⇒  (t − 8)² = (20 − 18) / 0,28  ⇒  t = 8 ± 2,67\nt = 5,33 h  →  12:20 p. m.\nt = 10,67 h  →  5:40 p. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+X30_20_9#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(0) = 30 personas a las 7:00 a. m.
+X30_20_9#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 7:00 a. m. a 7:20 a. m. (20 min).
+X30_20_9#Optimización#Médicos mínimos#La sala empieza con 30 personas y solo caben 25: ningún número de médicos cumple Q(0) ≤ C.
+X5_15_1|max=125.979592@12.000000|pico=15.000000@7.000000|sat=3.195961-12.000000|min=6|estado=SATURACION|espera=62.989796|q0=5.000000,2.000000|q1=8.496599,4.918367|q2=14.687075,7.387755|q3=23.122449,9.408163|q4=33.353741,10.979592|q5=44.931973,12.102041|q6=57.408163,12.775510|q7=70.333333,13.000000|q8=83.258503,12.775510|q9=95.734694,12.102041|q10=107.312925,10.979592|q11=117.544218,9.408163|q12=125.979592,7.387755
+X5_15_1#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (15 − 4) / 7² = 0,22\nλ(t) = 15 − 0,22·(t − 7)²
+X5_15_1#Derivadas#Pico de llegadas#λ'(t) = −2·0,22·(t − 7) = 0  ⇒  t = 7 h  →  2:00 p. m., con 15 pacientes por hora.
+X5_15_1#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 15·t − (0,22/3)·[(t − 7)³ + 7³]
+X5_15_1#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 5 + A(t) − 1·2·t = 5 + A(t) − 2·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X5_15_1#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 2\nQ'(t) = 0  ⇒  (t − 7)² = (15 − 2) / 0,22  ⇒  t = 7 ± 7,61\nNinguna de esas soluciones cae dentro del turno.
+X5_15_1#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(12) = 125,98 personas a las 7:00 p. m.\nOcurre 5 h después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+X5_15_1#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 10:12 a. m. a 7:00 p. m. (8 h 48 min).
+X5_15_1#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 6  →  máximo de 14,62 personas.\nn = 5  →  máximo de 31,46 personas (no alcanza).
+X5_15_3|max=77.979592@12.000000|pico=15.000000@7.000000|sat=5.008392-12.000000|min=6|estado=SATURACION|espera=12.996599|q0=5.000000,-2.000000|q1=4.496599,0.918367|q2=6.687075,3.387755|q3=11.122449,5.408163|q4=17.353741,6.979592|q5=24.931973,8.102041|q6=33.408163,8.775510|q7=42.333333,9.000000|q8=51.258503,8.775510|q9=59.734694,8.102041|q10=67.312925,6.979592|q11=73.544218,5.408163|q12=77.979592,3.387755
+X5_15_3#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (15 − 4) / 7² = 0,22\nλ(t) = 15 − 0,22·(t − 7)²
+X5_15_3#Derivadas#Pico de llegadas#λ'(t) = −2·0,22·(t − 7) = 0  ⇒  t = 7 h  →  2:00 p. m., con 15 pacientes por hora.
+X5_15_3#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 15·t − (0,22/3)·[(t − 7)³ + 7³]
+X5_15_3#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 5 + A(t) − 3·2·t = 5 + A(t) − 6·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X5_15_3#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 6\nQ'(t) = 0  ⇒  (t − 7)² = (15 − 6) / 0,22  ⇒  t = 7 ± 6,33\nt = 0,67 h  →  7:40 a. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+X5_15_3#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(12) = 77,98 personas a las 7:00 p. m.\nOcurre 5 h después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+X5_15_3#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 12:01 p. m. a 7:00 p. m. (6 h 59 min).
+X5_15_3#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 6  →  máximo de 14,62 personas.\nn = 5  →  máximo de 31,46 personas (no alcanza).
+X5_15_5|max=31.462660@11.719399|pico=15.000000@7.000000|sat=8.967766-12.000000|min=6|estado=SATURACION|espera=3.146266|q0=5.000000,-6.000000|q1=0.496599,-3.081633|q2=0.000000,0.000000|q3=0.520446,1.408163|q4=2.751738,2.979592|q5=6.329970,4.102041|q6=10.806160,4.775510|q7=15.731330,5.000000|q8=20.656500,4.775510|q9=25.132691,4.102041|q10=28.710922,2.979592|q11=30.942214,1.408163|q12=31.377589,-0.612245
+X5_15_5#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (15 − 4) / 7² = 0,22\nλ(t) = 15 − 0,22·(t − 7)²
+X5_15_5#Derivadas#Pico de llegadas#λ'(t) = −2·0,22·(t − 7) = 0  ⇒  t = 7 h  →  2:00 p. m., con 15 pacientes por hora.
+X5_15_5#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 15·t − (0,22/3)·[(t − 7)³ + 7³]
+X5_15_5#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 5 + A(t) − 5·2·t = 5 + A(t) − 10·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X5_15_5#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 10\nQ'(t) = 0  ⇒  (t − 7)² = (15 − 10) / 0,22  ⇒  t = 7 ± 4,72\nt = 2,28 h  →  9:17 a. m.\nt = 11,72 h  →  6:43 p. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+X5_15_5#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(11,72) = 31,46 personas a las 6:43 p. m.\nOcurre 4 h 43 min después del pico de llegadas: la sala sigue llenándose mientras lleguen más pacientes de los que se atienden.
+X5_15_5#Inecuaciones#¿Cuándo se desborda la sala?#Resolvemos Q(t) > 25. Como Q es continua, el teorema del valor intermedio garantiza un cruce, y lo encontramos con el método de bisección:\nSala desbordada de 3:58 p. m. a 7:00 p. m. (3 h 2 min).
+X5_15_5#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 6  →  máximo de 14,62 personas.\nn = 5  →  máximo de 31,46 personas (no alcanza).
+X5_15_7|max=5.000000@0.000000|pico=15.000000@7.000000|min=6|estado=SUFICIENTE|espera=0.357143|q0=5.000000,-10.000000|q1=0.000000,0.000000|q2=0.000000,0.000000|q3=0.000000,0.000000|q4=0.000000,0.000000|q5=0.005692,0.102041|q6=0.481883,0.775510|q7=1.407053,1.000000|q8=2.332223,0.775510|q9=2.808413,0.102041|q10=2.386645,-1.020408|q11=0.617937,-2.591837|q12=0.000000,0.000000
+X5_15_7#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (15 − 4) / 7² = 0,22\nλ(t) = 15 − 0,22·(t − 7)²
+X5_15_7#Derivadas#Pico de llegadas#λ'(t) = −2·0,22·(t − 7) = 0  ⇒  t = 7 h  →  2:00 p. m., con 15 pacientes por hora.
+X5_15_7#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 15·t − (0,22/3)·[(t − 7)³ + 7³]
+X5_15_7#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 5 + A(t) − 7·2·t = 5 + A(t) − 14·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X5_15_7#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 14\nQ'(t) = 0  ⇒  (t − 7)² = (15 − 14) / 0,22  ⇒  t = 7 ± 2,11\nt = 4,89 h  →  11:53 a. m.\nt = 9,11 h  →  4:07 p. m.\nAntes del primero la sala se vacía (Q' < 0), entre ambos se llena (Q' > 0) y después vuelve a vaciarse.
+X5_15_7#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(0) = 5 personas a las 7:00 a. m.
+X5_15_7#Inecuaciones#¿Cuándo se desborda la sala?#Q(t) ≤ 25 en todo el turno: la inecuación Q(t) > C no tiene solución.
+X5_15_7#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 6  →  máximo de 14,62 personas.\nn = 5  →  máximo de 31,46 personas (no alcanza).
+X5_15_9|max=5.000000@0.000000|pico=15.000000@7.000000|min=6|estado=SUFICIENTE|espera=0.277778|q0=5.000000,-14.000000|q1=0.000000,0.000000|q2=0.000000,0.000000|q3=0.000000,0.000000|q4=0.000000,0.000000|q5=0.000000,0.000000|q6=0.000000,0.000000|q7=0.000000,0.000000|q8=0.000000,0.000000|q9=0.000000,0.000000|q10=0.000000,0.000000|q11=0.000000,0.000000|q12=0.000000,0.000000
+X5_15_9#Funciones#Llegadas por hora: una parábola#λ(t) = λp − k·(t − tp)²,  con k = (λp − λ0) / tp² = (15 − 4) / 7² = 0,22\nλ(t) = 15 − 0,22·(t − 7)²
+X5_15_9#Derivadas#Pico de llegadas#λ'(t) = −2·0,22·(t − 7) = 0  ⇒  t = 7 h  →  2:00 p. m., con 15 pacientes por hora.
+X5_15_9#Derivadas#Llegadas acumuladas#Buscamos A(t) con A'(t) = λ(t) y A(0) = 0:\nA(t) = 15·t − (0,22/3)·[(t − 7)³ + 7³]
+X5_15_9#Funciones#Personas en la sala de espera#Q(t) = Q0 + A(t) − n·r·t = 5 + A(t) − 9·2·t = 5 + A(t) − 18·t\nSi la sala se vacía, Q(t) se queda en 0: no existen pacientes negativos (función por partes).
+X5_15_9#Derivadas#Razón de cambio y puntos críticos#Q'(t) = λ(t) − n·r = λ(t) − 18\nLas llegadas nunca superan las 18 atenciones por hora, así que Q'(t) ≤ 0: la sala nunca crece.
+X5_15_9#Máximos y mínimos#Momento más crítico#Criterio de la primera derivada: comparamos Q en los extremos del turno y en el punto donde Q' pasa de + a −.\nMáximo: Q(0) = 5 personas a las 7:00 a. m.
+X5_15_9#Inecuaciones#¿Cuándo se desborda la sala?#Q(t) ≤ 25 en todo el turno: la inecuación Q(t) > C no tiene solución.
+X5_15_9#Optimización#Médicos mínimos#Buscamos el menor entero n con máx Q(t) ≤ 25 en todo el turno.\nn = 6  →  máximo de 14,62 personas.\nn = 5  →  máximo de 31,46 personas (no alcanza).
+T|cansancio,congestión nasal|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|fiebre,diarrea,escalofríos,pérdida del olfato,dificultad para respirar|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|fiebre,náuseas,escalofríos,dolor de pecho,dolor abdominal|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|tos,dolor detrás de los ojos,dolor muscular|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,cansancio,dolor de garganta,dolor de pecho,dolor detrás de los ojos|ALTA|Resfriado común|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|confusión,fiebre,sarpullido,dolor de pecho,dolor de garganta|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|confusión,dolor de pecho,dolor abdominal,náuseas|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|estornudos,diarrea,congestión nasal,fiebre|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor muscular,vómito,dolor abdominal,náuseas|MEDIA|Gastroenteritis|Regla 2: P ∩ R = ∅ y la mejor coincidencia (Gastroenteritis, J = 50%) supera el umbral del 50%, así que se toma su urgencia.
+T|sarpullido,náuseas,congestión nasal,diarrea,dificultad para respirar|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|náuseas,escalofríos,congestión nasal,estornudos,picazón en los ojos|BAJA|Alergia estacional|Regla 2: P ∩ R = ∅ y la mejor coincidencia (Alergia estacional, J = 60%) supera el umbral del 50%, así que se toma su urgencia.
+T|congestión nasal,sarpullido,pérdida del olfato,náuseas,fiebre|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|pérdida del olfato|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,náuseas,picazón en los ojos|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|fiebre,tos|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor detrás de los ojos,sarpullido|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor muscular,estornudos,picazón en los ojos,sarpullido,escalofríos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|congestión nasal,dolor detrás de los ojos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor detrás de los ojos,dolor muscular|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|estornudos,tos,fiebre|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|congestión nasal,dolor abdominal,escalofríos,estornudos,dolor de pecho|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor abdominal,dolor muscular,dificultad para respirar|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de garganta,náuseas,tos,picazón en los ojos,diarrea|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|congestión nasal,dolor muscular,dolor de cabeza,dolor de garganta|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de pecho|ALTA|Neumonía|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|picazón en los ojos,dolor muscular,tos,escalofríos,pérdida del olfato|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido,congestión nasal,tos|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|tos,cansancio|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dificultad para respirar,tos|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|náuseas,dolor muscular,dolor abdominal,confusión,dificultad para respirar|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|náuseas,tos,dolor de cabeza,pérdida del olfato,cansancio|MEDIA|COVID-19|Regla 2: P ∩ R = ∅ y la mejor coincidencia (COVID-19, J = 57%) supera el umbral del 50%, así que se toma su urgencia.
+T|dolor abdominal,tos,cansancio|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,picazón en los ojos,fiebre|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|pérdida del olfato,confusión|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|náuseas,congestión nasal|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|confusión,dolor muscular,tos,dolor de garganta,dolor abdominal|ALTA|Resfriado común|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|escalofríos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor abdominal,dolor detrás de los ojos,escalofríos,sarpullido|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|náuseas,dolor de cabeza,picazón en los ojos,dolor detrás de los ojos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|picazón en los ojos,dolor de pecho,congestión nasal,dolor muscular,dolor de cabeza|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dificultad para respirar,dolor detrás de los ojos,escalofríos,dolor de cabeza,dolor muscular|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|confusión,vómito,dolor de pecho,sarpullido|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de garganta,náuseas,vómito|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|pérdida del olfato,vómito,dolor muscular,dolor de cabeza,tos|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|congestión nasal|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor abdominal,confusión,dolor de pecho|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor detrás de los ojos,fiebre,escalofríos,dolor de pecho,confusión|ALTA|Neumonía|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|sarpullido,dolor muscular|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor detrás de los ojos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|cansancio|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,pérdida del olfato,dificultad para respirar|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|tos|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor abdominal|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dificultad para respirar,dolor de garganta,pérdida del olfato,diarrea|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|vómito,sarpullido,dolor detrás de los ojos,cansancio,picazón en los ojos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|picazón en los ojos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|fiebre,dolor abdominal,congestión nasal,sarpullido,dolor de cabeza|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,dolor muscular,estornudos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|vómito,sarpullido,congestión nasal,dolor de cabeza,dolor abdominal|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de garganta,tos,fiebre|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de pecho,sarpullido,náuseas|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|sarpullido,dolor de garganta,dolor de pecho,fiebre|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor muscular,dolor de cabeza,sarpullido,picazón en los ojos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dificultad para respirar|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|escalofríos,dolor de cabeza,dolor de pecho,sarpullido|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|fiebre,dolor detrás de los ojos,estornudos,sarpullido|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|congestión nasal,cansancio,vómito,sarpullido,dolor muscular|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|náuseas,pérdida del olfato,congestión nasal,dolor de cabeza|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|confusión,dificultad para respirar,diarrea|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|cansancio|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|náuseas,congestión nasal|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|tos,dolor detrás de los ojos,dolor muscular,cansancio|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor abdominal,estornudos,confusión,dolor detrás de los ojos|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|escalofríos,dolor muscular,pérdida del olfato,confusión,diarrea|ALTA|Gripe (influenza)|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|pérdida del olfato,náuseas,tos,estornudos|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|vómito,dolor de garganta,escalofríos,dolor muscular,picazón en los ojos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor detrás de los ojos,sarpullido,dolor de garganta|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido,dolor abdominal,dificultad para respirar|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de pecho,estornudos|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|picazón en los ojos,cansancio,dolor de garganta,tos|BAJA|Resfriado común|Regla 2: P ∩ R = ∅ y la mejor coincidencia (Resfriado común, J = 50%) supera el umbral del 50%, así que se toma su urgencia.
+T|tos,fiebre,picazón en los ojos,pérdida del olfato,congestión nasal|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de garganta,picazón en los ojos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido,congestión nasal,dolor detrás de los ojos,dolor de garganta,pérdida del olfato|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|estornudos,escalofríos,cansancio|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,vómito,picazón en los ojos,dolor detrás de los ojos,confusión|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor muscular,dolor de garganta|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|confusión,náuseas,dolor de garganta,diarrea|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|vómito,pérdida del olfato|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|vómito,pérdida del olfato,escalofríos,dolor detrás de los ojos|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,sarpullido,dolor detrás de los ojos|MEDIA|Dengue|Regla 2: P ∩ R = ∅ y la mejor coincidencia (Dengue, J = 50%) supera el umbral del 50%, así que se toma su urgencia.
+T|dolor muscular|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,confusión|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|fiebre,vómito,sarpullido,congestión nasal,estornudos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dificultad para respirar|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|tos,cansancio,dificultad para respirar|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor abdominal|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido,picazón en los ojos,dolor muscular,dolor de cabeza,fiebre|MEDIA|Dengue|Regla 2: P ∩ R = ∅ y la mejor coincidencia (Dengue, J = 57%) supera el umbral del 50%, así que se toma su urgencia.
+T|pérdida del olfato,dificultad para respirar,vómito|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|vómito,diarrea,dolor muscular,dolor detrás de los ojos|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de pecho|ALTA|Neumonía|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor muscular,congestión nasal,fiebre,confusión|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de cabeza,dolor de pecho,dolor de garganta,sarpullido,dolor detrás de los ojos|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|pérdida del olfato,dolor de cabeza,picazón en los ojos|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|tos,dolor de garganta|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,dolor detrás de los ojos,tos|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor muscular,congestión nasal|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|náuseas,dolor abdominal,vómito|MEDIA|Gastroenteritis|Regla 2: P ∩ R = ∅ y la mejor coincidencia (Gastroenteritis, J = 60%) supera el umbral del 50%, así que se toma su urgencia.
+T|dolor de cabeza,náuseas,tos,cansancio,congestión nasal|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|tos,picazón en los ojos,dificultad para respirar,pérdida del olfato,náuseas|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|náuseas|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,dolor de pecho|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|vómito,picazón en los ojos,dolor abdominal,dolor de pecho|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|confusión,dolor de pecho,cansancio,dolor detrás de los ojos|ALTA|Neumonía|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|cansancio,dolor de cabeza,confusión,dolor muscular,escalofríos|ALTA|Gripe (influenza)|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|sarpullido,dolor abdominal,dolor de cabeza|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,estornudos,picazón en los ojos|BAJA|Alergia estacional|Regla 2: P ∩ R = ∅ y la mejor coincidencia (Alergia estacional, J = 50%) supera el umbral del 50%, así que se toma su urgencia.
+T|picazón en los ojos,fiebre,congestión nasal,vómito,diarrea|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|náuseas,dolor abdominal,estornudos,diarrea,congestión nasal|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor detrás de los ojos,dolor de garganta|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|picazón en los ojos,estornudos,pérdida del olfato,escalofríos,vómito|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor detrás de los ojos,náuseas,dolor de cabeza,escalofríos,congestión nasal|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,dolor detrás de los ojos,dolor muscular,confusión|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|picazón en los ojos,diarrea|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,fiebre,cansancio|MEDIA|COVID-19|Regla 2: P ∩ R = ∅ y la mejor coincidencia (COVID-19, J = 50%) supera el umbral del 50%, así que se toma su urgencia.
+T|picazón en los ojos,dolor de pecho,congestión nasal,dolor de garganta,sarpullido|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|náuseas|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|cansancio,confusión,tos|ALTA|Resfriado común|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|estornudos,vómito,cansancio|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|cansancio,fiebre,escalofríos,picazón en los ojos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor muscular,fiebre,estornudos,cansancio,vómito|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos,cansancio,dolor detrás de los ojos,dificultad para respirar,sarpullido|ALTA|Neumonía|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|fiebre,tos,dolor de cabeza,dificultad para respirar,pérdida del olfato|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|congestión nasal,escalofríos,pérdida del olfato,dolor muscular|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|tos,vómito,sarpullido|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de garganta,cansancio,dolor abdominal,náuseas,fiebre|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos,náuseas|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dificultad para respirar,vómito|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dificultad para respirar,dolor de cabeza,confusión,dolor muscular|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de garganta,náuseas|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dificultad para respirar|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor detrás de los ojos,náuseas,vómito,dolor de cabeza|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|náuseas|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|vómito,diarrea|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de pecho,pérdida del olfato|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|estornudos,confusión,vómito,náuseas|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|náuseas,estornudos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de pecho,dolor muscular,confusión,escalofríos,estornudos|ALTA|Gripe (influenza)|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor detrás de los ojos,dificultad para respirar|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|fiebre,dolor muscular,picazón en los ojos,tos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,fiebre,picazón en los ojos,cansancio,confusión|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor detrás de los ojos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,dolor de garganta|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de garganta,dolor de pecho|ALTA|Resfriado común|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|escalofríos,vómito,dolor detrás de los ojos,dolor de cabeza,náuseas|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor detrás de los ojos,fiebre|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor abdominal,estornudos,sarpullido|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido,dolor abdominal,dolor de garganta|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|confusión,tos,náuseas|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|sarpullido,vómito,dificultad para respirar,dolor abdominal|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|tos,diarrea,dolor detrás de los ojos,pérdida del olfato|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido,dolor de pecho,diarrea,dolor muscular|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|pérdida del olfato,escalofríos,dolor abdominal|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor muscular|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos,confusión,náuseas|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de cabeza|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido,estornudos,congestión nasal,dolor de pecho|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|fiebre,congestión nasal,dolor de cabeza,picazón en los ojos,escalofríos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor detrás de los ojos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|cansancio|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,vómito|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,dolor de pecho,pérdida del olfato|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|vómito,escalofríos|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|vómito|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos,congestión nasal,diarrea|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,estornudos,confusión|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|congestión nasal|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos,dolor muscular|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|náuseas,cansancio|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor detrás de los ojos,náuseas,cansancio|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,cansancio,congestión nasal,pérdida del olfato|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|fiebre,dolor de pecho,estornudos,dolor muscular|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor abdominal,dolor de garganta,fiebre|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de pecho,cansancio,tos|ALTA|Neumonía|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|diarrea,dolor de cabeza|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de garganta,confusión,sarpullido|ALTA|Resfriado común|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor muscular,confusión,náuseas,fiebre|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de garganta,dolor detrás de los ojos,dolor de pecho,confusión,congestión nasal|ALTA|Resfriado común|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de garganta,sarpullido,estornudos|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|náuseas,dolor de pecho,confusión,dolor de cabeza|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|escalofríos,confusión,dolor de cabeza|ALTA|Gripe (influenza)|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dificultad para respirar,picazón en los ojos,vómito,dolor abdominal|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|vómito,sarpullido|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de cabeza,sarpullido,vómito,dolor abdominal|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|vómito,estornudos,dolor de cabeza,tos|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor detrás de los ojos,dolor de garganta,dificultad para respirar|ALTA|Resfriado común|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor muscular,vómito|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|vómito,escalofríos,dolor abdominal|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos,dolor de cabeza,congestión nasal,dolor abdominal,pérdida del olfato|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|fiebre|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor muscular,escalofríos,dolor abdominal|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dificultad para respirar,fiebre,dolor abdominal,diarrea,picazón en los ojos|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|cansancio,sarpullido,pérdida del olfato,escalofríos|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|náuseas,dolor de pecho,dolor muscular|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|estornudos,dolor de garganta,confusión,tos|ALTA|Resfriado común|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|náuseas|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,picazón en los ojos,dolor de garganta,vómito,pérdida del olfato|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido,tos|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de garganta|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dificultad para respirar,dolor detrás de los ojos,cansancio,picazón en los ojos,congestión nasal|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|escalofríos,dificultad para respirar,dolor de cabeza,sarpullido|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|estornudos,dolor de pecho|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|fiebre|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de garganta,diarrea|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor abdominal,pérdida del olfato,estornudos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|fiebre,confusión,dolor abdominal,estornudos,escalofríos|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|vómito,dificultad para respirar,cansancio,diarrea,pérdida del olfato|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de pecho|ALTA|Neumonía|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de pecho|ALTA|Neumonía|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|pérdida del olfato,escalofríos,confusión,dolor de garganta,dolor abdominal|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|fiebre|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dificultad para respirar,náuseas,dolor abdominal,estornudos,pérdida del olfato|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor detrás de los ojos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor muscular|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de pecho,escalofríos|ALTA|Neumonía|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|cansancio,escalofríos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido,dolor detrás de los ojos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor muscular|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|congestión nasal,sarpullido,fiebre,escalofríos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|vómito,sarpullido,náuseas|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|estornudos,dolor abdominal,dificultad para respirar,dolor detrás de los ojos|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|confusión,sarpullido,escalofríos,dolor abdominal,vómito|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|congestión nasal,escalofríos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor abdominal|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|picazón en los ojos,escalofríos,dolor detrás de los ojos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de garganta,vómito|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|vómito,sarpullido|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|congestión nasal,dolor abdominal,dolor detrás de los ojos,cansancio|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|congestión nasal,vómito,estornudos,sarpullido|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido,escalofríos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,dolor de pecho,estornudos,dolor muscular,sarpullido|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor detrás de los ojos,dolor muscular,cansancio,escalofríos,dolor de cabeza|MEDIA|Gripe (influenza)|Regla 2: P ∩ R = ∅ y la mejor coincidencia (Gripe (influenza), J = 57%) supera el umbral del 50%, así que se toma su urgencia.
+T|fiebre,dolor de garganta,confusión|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor abdominal,dolor de garganta|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|fiebre,dolor detrás de los ojos|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|estornudos,dolor de garganta|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|náuseas,dolor de pecho|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|estornudos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|fiebre,dolor muscular,dolor detrás de los ojos,cansancio|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|cansancio,congestión nasal,dolor detrás de los ojos|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor detrás de los ojos,dolor de pecho,dificultad para respirar|ALTA|Neumonía|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|sarpullido|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|confusión|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|fiebre,tos,diarrea|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|pérdida del olfato,diarrea,picazón en los ojos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de garganta,pérdida del olfato,diarrea,fiebre|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor muscular|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|pérdida del olfato,congestión nasal,náuseas,dolor de garganta,dolor abdominal|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|fiebre,pérdida del olfato,náuseas,dolor de cabeza|BAJA|COVID-19|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|náuseas,escalofríos,vómito,estornudos|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,escalofríos|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|sarpullido,dolor de garganta,fiebre,dolor muscular|BAJA|Dengue|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos,congestión nasal,dolor de cabeza,cansancio|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos,dolor abdominal,cansancio,sarpullido,náuseas|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|estornudos,dolor de garganta|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos|BAJA|Gripe (influenza)|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|vómito|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|diarrea,estornudos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|congestión nasal,vómito|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dolor de pecho,dolor muscular,dolor abdominal|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|congestión nasal|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|estornudos,fiebre,dolor de garganta|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|picazón en los ojos,pérdida del olfato,dificultad para respirar|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|fiebre,dolor de garganta,confusión|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dificultad para respirar,dolor de cabeza|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor abdominal,estornudos,picazón en los ojos|BAJA|Alergia estacional|Regla 2: P ∩ R = ∅ y la mejor coincidencia (Alergia estacional, J = 50%) supera el umbral del 50%, así que se toma su urgencia.
+T|dolor abdominal,dolor de garganta,picazón en los ojos,estornudos|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|estornudos,vómito,dolor muscular|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|escalofríos,dolor de pecho,sarpullido,dolor detrás de los ojos|ALTA|Dengue|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|pérdida del olfato,congestión nasal|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|vómito,dolor abdominal,congestión nasal,diarrea,dificultad para respirar|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|diarrea,dolor detrás de los ojos|BAJA|Gastroenteritis|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|congestión nasal,estornudos,dolor de pecho,pérdida del olfato,dolor muscular|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|pérdida del olfato,dificultad para respirar|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de pecho|ALTA|Neumonía|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|fiebre,pérdida del olfato,dolor de cabeza|MEDIA|COVID-19|Regla 2: P ∩ R = ∅ y la mejor coincidencia (COVID-19, J = 50%) supera el umbral del 50%, así que se toma su urgencia.
+T|dolor muscular,picazón en los ojos,dificultad para respirar|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|confusión,picazón en los ojos,congestión nasal|ALTA|Alergia estacional|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dificultad para respirar|ALTA|COVID-19|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|pérdida del olfato,sarpullido,dolor de garganta|BAJA|Resfriado común|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|estornudos,dolor detrás de los ojos,picazón en los ojos,vómito,fiebre|BAJA|Alergia estacional|Regla 3: P ∩ R = ∅ y ninguna enfermedad alcanza J ≥ 50%; el cuadro es inespecífico y la urgencia es BAJA.
+T|dificultad para respirar,picazón en los ojos,diarrea,fiebre|ALTA|Gastroenteritis|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+T|dolor de pecho,confusión,dolor de garganta,sarpullido|ALTA|Resfriado común|Regla 1: P ∩ R ≠ ∅ (síntomas de alarma presentes), así que la urgencia es ALTA.
+J0|0|0|0|0|0|0|0|0|18|39|60|81|98|77|56|m0|m0|m100|m65|m30|m20|m20|m20|m20
+J1|0|0|0|0|0|0|0|0|0|0|0|17|38|59|80|m0|m0|m0|m100|m65|m30|m20|m20|m20
+J2|0|0|0|0|0|0|0|0|12|33|54|75|96|83|62|m0|m0|m0|m0|m0|m100|m65|m30|m20
+R|7:00 a. m.|0 min
+R|7:22 a. m.|22 min
+R|7:44 a. m.|44 min
+R|8:07 a. m.|1 h 7 min
+R|8:29 a. m.|1 h 29 min
+R|8:51 a. m.|1 h 51 min
+R|9:13 a. m.|2 h 13 min
+R|9:35 a. m.|2 h 35 min
+R|9:58 a. m.|2 h 58 min
+R|10:20 a. m.|3 h 20 min
+R|10:42 a. m.|3 h 42 min
+R|11:04 a. m.|4 h 4 min
+R|11:26 a. m.|4 h 26 min
+R|11:49 a. m.|4 h 49 min
+R|12:11 p. m.|5 h 11 min
+R|12:33 p. m.|5 h 33 min
+R|12:55 p. m.|5 h 55 min
+R|1:17 p. m.|6 h 17 min
+R|1:40 p. m.|6 h 40 min
+R|2:02 p. m.|7 h 2 min
+R|2:24 p. m.|7 h 24 min
+R|2:46 p. m.|7 h 46 min
+R|3:08 p. m.|8 h 8 min
+R|3:31 p. m.|8 h 31 min
+R|3:53 p. m.|8 h 53 min
+R|4:15 p. m.|9 h 15 min
+R|4:37 p. m.|9 h 37 min
+R|4:59 p. m.|9 h 59 min
+R|5:22 p. m.|10 h 22 min
+R|5:44 p. m.|10 h 44 min
+R|6:06 p. m.|11 h 6 min
+R|6:28 p. m.|11 h 28 min
+R|6:50 p. m.|11 h 50 min
+R|7:13 p. m.|12 h 13 min
+R|7:35 p. m.|12 h 35 min
+R|7:57 p. m.|12 h 57 min
+R|8:19 p. m.|13 h 19 min
+R|8:41 p. m.|13 h 41 min
+R|9:04 p. m.|14 h 4 min
+R|9:26 p. m.|14 h 26 min
+R|9:48 p. m.|14 h 48 min
+R|10:10 p. m.|15 h 10 min
+R|10:32 p. m.|15 h 32 min
+R|10:55 p. m.|15 h 55 min
+R|11:17 p. m.|16 h 17 min
+R|11:39 p. m.|16 h 39 min
+R|12:01 a. m.|17 h 1 min
+R|12:23 a. m.|17 h 23 min
+R|12:46 a. m.|17 h 46 min
+R|1:08 a. m.|18 h 8 min
+R|1:30 a. m.|18 h 30 min
+R|1:52 a. m.|18 h 52 min
+R|2:14 a. m.|19 h 14 min
+R|2:37 a. m.|19 h 37 min
+R|2:59 a. m.|19 h 59 min
+R|3:21 a. m.|20 h 21 min
+R|3:43 a. m.|20 h 43 min
+R|4:05 a. m.|21 h 5 min
+R|4:28 a. m.|21 h 28 min
+R|4:50 a. m.|21 h 50 min
+R|5:12 a. m.|22 h 12 min
+R|5:34 a. m.|22 h 34 min
+R|5:56 a. m.|22 h 56 min
+R|6:19 a. m.|23 h 19 min
+R|6:41 a. m.|23 h 41 min
+R|7:03 a. m.|24 h 3 min
+R|7:25 a. m.|24 h 25 min
+R|7:47 a. m.|24 h 47 min
+R|8:10 a. m.|25 h 10 min
+R|8:32 a. m.|25 h 32 min
+R|8:54 a. m.|25 h 54 min
+R|9:16 a. m.|26 h 16 min
+R|9:38 a. m.|26 h 38 min
+R|10:01 a. m.|27 h 1 min
+R|10:23 a. m.|27 h 23 min
+R|10:45 a. m.|27 h 45 min
+R|11:07 a. m.|28 h 7 min
+R|11:29 a. m.|28 h 29 min
+R|11:52 a. m.|28 h 52 min
+R|12:14 p. m.|29 h 14 min
+R|12:36 p. m.|29 h 36 min
+R|12:58 p. m.|29 h 58 min

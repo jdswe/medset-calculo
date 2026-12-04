@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedSet · Emergency Capacity Analyzer</title>
+  <meta name="description" content="Simula una sala de urgencias y usa derivadas para predecir cuándo se satura y cuántos médicos hacen falta. Proyecto de Cálculo I · Jala University.">
+  <meta name="theme-color" content="#09090B">
+  <meta property="og:title" content="MedSet · Emergency Capacity Analyzer">
+  <meta property="og:description" content="¿Cuándo colapsa una sala de urgencias? Derivadas, máximos e inecuaciones aplicadas. Proyecto de Cálculo I · Jala University.">
+  <meta property="og:image" content="img/medset-logo-512.png">
+  <link rel="icon" href="img/medset-logo-512.png">
+  <link rel="preload" href="fuentes/Inter-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="fuentes/Inter-SemiBold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>
+    // Aplica el tema guardado antes de pintar, para que no parpadee.
+    try { if (localStorage.getItem('medset-tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) {}
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="lateral" id="lateral" aria-label="Navegación"></aside>
+    <div class="velo" id="velo"></div>
+    <div class="area">
+      <header class="barra-superior" id="barra"></header>
+      <main id="contenido"></main>
+    </div>
+  </div>
+  <noscript><p style="padding:24px">MedSet necesita JavaScript para funcionar.</p></noscript>
+</body>
+</html>

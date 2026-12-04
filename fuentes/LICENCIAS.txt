@@ -1,0 +1,6 @@
+Fuentes incluidas en MedSet
+
+- Inter (Regular, SemiBold) — Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+- JetBrains Mono (Regular, Medium) — Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+Ambas se distribuyen bajo la SIL Open Font License, versión 1.1: https://openfontlicense.org
