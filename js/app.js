@@ -237,7 +237,7 @@ function construirBarra() {
   const actualizar = () => {
     const ahora = new Date();
     const dia = ahora.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
-    fecha.textContent = `${dia.charAt(0).toUpperCase()}${dia.slice(1).replace(',', '')} · `;
+    fecha.textContent = `${dia.charAt(0).toUpperCase()}${dia.slice(1)} · `;
     hora.textContent = ahora.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', hour12: false });
   };
   actualizar();
@@ -392,7 +392,7 @@ function pantallaAnalisis() {
       h('span.leyenda', h('i', { style: 'background:var(--g-acento)' }), leyendaActual),
       itemReco,
       h('span.leyenda', h('i', { style: 'background:var(--rojo)' }), 'Capacidad máxima'),
-      h('span.leyenda', h('i', { style: 'background:var(--ambar)' }), 'Tangente (pasa el mouse o toca la gráfica)')),
+      h('span.leyenda', h('i', { style: 'background:var(--ambar)' }), 'Tangente (pasa el mouse)')),
     lienzo);
 
   const estadoIcono = h('div.estado-icono');
@@ -848,13 +848,13 @@ function pantallaPacientes() {
     h('thead', h('tr', ['Código', 'Nombre', 'Urgencia', 'Posible cuadro', 'Llegada', 'Estado'].map((t) => h('th', { texto: t })))),
     cuerpo));
   const vacioTabla = vacio('pacientes', 'La sala de espera está vacía', 'Registra pacientes en Triage o carga los 8 de ejemplo.');
+  tabla.append(vacioTabla);
   let elegido = null;
 
   const horaCorta = (d) => d.toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit', hour12: true });
 
   function actualizar() {
     const lista = registro.listar();
-    tabla.hidden = lista.length === 0;
     vacioTabla.hidden = lista.length !== 0;
     cuerpo.replaceChildren(...lista.map((p) => {
       const tr = h(`tr${p.atendido ? '.atendido' : ''}${p.codigo === elegido ? '.elegido' : ''}`,
@@ -896,7 +896,7 @@ function pantallaPacientes() {
     h('div.kpis', kEspera.nodo, kAlta.nodo, kMedia.nodo, kAtendidos.nodo),
     tarjeta(h('div.botones', boton('Marcar como atendido', 'primario', atender),
       boton('Cargar 8 pacientes de ejemplo', 'secundario', cargarEjemplos), h('span.espaciador'),
-      boton('Vaciar sala', 'peligro', vaciar)), tabla, vacioTabla, aviso),
+      boton('Vaciar sala', 'peligro', vaciar)), tabla, aviso),
     suave('Los registros solo existen mientras la página está abierta.'));
 }
 
