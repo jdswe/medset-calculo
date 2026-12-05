@@ -702,10 +702,13 @@ function pantallaReto() {
     st.jugada = juego.analisisCon(st.medicos);
     st.fase = 'SIMULANDO';
     mostrarControles();
-    const inicio = performance.now();
     const T = st.escenario.duracionTurno;
+    // El reloj arranca en el primer cuadro: el tiempo de requestAnimationFrame puede ser un poco anterior
+    // a performance.now(), y un tiempo negativo hacía que Q(t) fallara y la animación se detuviera.
+    let inicio = null;
     const cuadro = (ahora) => {
-      st.tActual = Math.min(T, (ahora - inicio) / 1000 / SEGUNDOS_POR_TURNO * T);
+      if (inicio === null) inicio = ahora;
+      st.tActual = Math.min(T, Math.max(0, (ahora - inicio) / 1000 / SEGUNDOS_POR_TURNO * T));
       actualizarSala();
       grafica.redibujar();
       if (st.tActual >= T) terminarTurno(); else animacion = requestAnimationFrame(cuadro);
